@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<rect width="1200" height="620" fill="white"/>
+<text x="40.0" y="52.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="34" fill="#000000" text-anchor="start" font-weight="bold">点查：耗时随线程数变化</text>
+<line x1="820.0" y1="34.0" x2="860.0" y2="34.0" stroke="#C55A11" stroke-width="4"/>
+<text x="870.0" y="44.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="start" font-weight="normal">1M</text>
+<line x1="1010.0" y1="34.0" x2="1050.0" y2="34.0" stroke="#2F5597" stroke-width="4"/>
+<text x="1060.0" y="44.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="start" font-weight="normal">10M</text>
+<line x1="820.0" y1="68.0" x2="860.0" y2="68.0" stroke="#548235" stroke-width="4"/>
+<text x="870.0" y="78.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="start" font-weight="normal">29M</text>
+<line x1="1010.0" y1="68.0" x2="1050.0" y2="68.0" stroke="#6B7280" stroke-width="3"/>
+<text x="1060.0" y="78.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="start" font-weight="normal">ART 实线</text>
+<line x1="820.0" y1="102.0" x2="860.0" y2="102.0" stroke="#6B7280" stroke-width="3" stroke-dasharray="9,7"/>
+<text x="870.0" y="112.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="start" font-weight="normal">CSPP 虚线</text>
+<line x1="1010.0" y1="102.0" x2="1050.0" y2="102.0" stroke="#374151" stroke-width="2.5" stroke-dasharray="2,6"/>
+<text x="1060.0" y="112.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="start" font-weight="normal">倍数</text>
+<line x1="200.0" y1="520.0" x2="1080.0" y2="520.0" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="185.0" y="530.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="end" font-weight="normal">0</text>
+<line x1="1080.0" y1="520.0" x2="1086.0" y2="520.0" stroke="#6B7280" stroke-width="1.5"/>
+<text x="1092.0" y="530.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="start" font-weight="normal">0.0<tspan font-size="20">×</tspan></text>
+<line x1="200.0" y1="446.0" x2="1080.0" y2="446.0" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="185.0" y="456.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="end" font-weight="normal">500</text>
+<line x1="1080.0" y1="446.0" x2="1086.0" y2="446.0" stroke="#6B7280" stroke-width="1.5"/>
+<text x="1092.0" y="456.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="start" font-weight="normal">0.3<tspan font-size="20">×</tspan></text>
+<line x1="200.0" y1="372.0" x2="1080.0" y2="372.0" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="185.0" y="382.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="end" font-weight="normal">1000</text>
+<line x1="1080.0" y1="372.0" x2="1086.0" y2="372.0" stroke="#6B7280" stroke-width="1.5"/>
+<text x="1092.0" y="382.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="start" font-weight="normal">0.6<tspan font-size="20">×</tspan></text>
+<line x1="200.0" y1="298.0" x2="1080.0" y2="298.0" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="185.0" y="308.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="end" font-weight="normal">1500</text>
+<line x1="1080.0" y1="298.0" x2="1086.0" y2="298.0" stroke="#6B7280" stroke-width="1.5"/>
+<text x="1092.0" y="308.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="start" font-weight="normal">0.9<tspan font-size="20">×</tspan></text>
+<line x1="200.0" y1="224.0" x2="1080.0" y2="224.0" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="185.0" y="234.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="end" font-weight="normal">2000</text>
+<line x1="1080.0" y1="224.0" x2="1086.0" y2="224.0" stroke="#6B7280" stroke-width="1.5"/>
+<text x="1092.0" y="234.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="start" font-weight="normal">1.2<tspan font-size="20">×</tspan></text>
+<line x1="200.0" y1="150.0" x2="1080.0" y2="150.0" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="185.0" y="160.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="end" font-weight="normal">2500</text>
+<line x1="1080.0" y1="150.0" x2="1086.0" y2="150.0" stroke="#6B7280" stroke-width="1.5"/>
+<text x="1092.0" y="160.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="start" font-weight="normal">1.5<tspan font-size="20">×</tspan></text>
+<line x1="200.0" y1="150.0" x2="200.0" y2="520.0" stroke="#6B7280" stroke-width="1.5"/>
+<line x1="1080.0" y1="150.0" x2="1080.0" y2="520.0" stroke="#6B7280" stroke-width="1.5"/>
+<line x1="200.0" y1="520.0" x2="200.0" y2="526.0" stroke="#6B7280" stroke-width="1.5"/>
+<text x="200.0" y="558.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="middle" font-weight="normal">1</text>
+<line x1="376.0" y1="520.0" x2="376.0" y2="526.0" stroke="#6B7280" stroke-width="1.5"/>
+<text x="376.0" y="558.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="middle" font-weight="normal">2</text>
+<line x1="552.0" y1="520.0" x2="552.0" y2="526.0" stroke="#6B7280" stroke-width="1.5"/>
+<text x="552.0" y="558.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="middle" font-weight="normal">4</text>
+<line x1="728.0" y1="520.0" x2="728.0" y2="526.0" stroke="#6B7280" stroke-width="1.5"/>
+<text x="728.0" y="558.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="middle" font-weight="normal">8</text>
+<line x1="904.0" y1="520.0" x2="904.0" y2="526.0" stroke="#6B7280" stroke-width="1.5"/>
+<text x="904.0" y="558.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="middle" font-weight="normal">16</text>
+<line x1="1080.0" y1="520.0" x2="1080.0" y2="526.0" stroke="#6B7280" stroke-width="1.5"/>
+<text x="1080.0" y="558.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="middle" font-weight="normal">32</text>
+<text x="640.0" y="600.0" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="28" fill="#000000" text-anchor="middle" font-weight="normal">线程数</text>
+<polyline points="200.0,419.7 376.0,450.5 552.0,488.6 728.0,503.1 904.0,510.0 1080.0,513.9" fill="none" stroke="#C55A11" stroke-width="3.5" stroke-dasharray="9,7" stroke-linejoin="round"/>
+<circle cx="200.0" cy="419.7" r="5" fill="#C55A11"/>
+<circle cx="376.0" cy="450.5" r="5" fill="#C55A11"/>
+<circle cx="552.0" cy="488.6" r="5" fill="#C55A11"/>
+<circle cx="728.0" cy="503.1" r="5" fill="#C55A11"/>
+<circle cx="904.0" cy="510.0" r="5" fill="#C55A11"/>
+<circle cx="1080.0" cy="513.9" r="5" fill="#C55A11"/>
+<polyline points="200.0,407.3 376.0,461.1 552.0,491.1 728.0,503.2 904.0,510.0 1080.0,513.8" fill="none" stroke="#C55A11" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="200.0" cy="407.3" r="5" fill="#C55A11"/>
+<circle cx="376.0" cy="461.1" r="5" fill="#C55A11"/>
+<circle cx="552.0" cy="491.1" r="5" fill="#C55A11"/>
+<circle cx="728.0" cy="503.2" r="5" fill="#C55A11"/>
+<circle cx="904.0" cy="510.0" r="5" fill="#C55A11"/>
+<circle cx="1080.0" cy="513.8" r="5" fill="#C55A11"/>
+<polyline points="200.0,320.1 376.0,402.2 552.0,466.3 728.0,492.8 904.0,503.5 1080.0,510.8" fill="none" stroke="#2F5597" stroke-width="3.5" stroke-dasharray="9,7" stroke-linejoin="round"/>
+<circle cx="200.0" cy="320.1" r="5" fill="#2F5597"/>
+<circle cx="376.0" cy="402.2" r="5" fill="#2F5597"/>
+<circle cx="552.0" cy="466.3" r="5" fill="#2F5597"/>
+<circle cx="728.0" cy="492.8" r="5" fill="#2F5597"/>
+<circle cx="904.0" cy="503.5" r="5" fill="#2F5597"/>
+<circle cx="1080.0" cy="510.8" r="5" fill="#2F5597"/>
+<polyline points="200.0,295.6 376.0,409.5 552.0,466.6 728.0,491.0 904.0,501.0 1080.0,509.6" fill="none" stroke="#2F5597" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="200.0" cy="295.6" r="5" fill="#2F5597"/>
+<circle cx="376.0" cy="409.5" r="5" fill="#2F5597"/>
+<circle cx="552.0" cy="466.6" r="5" fill="#2F5597"/>
+<circle cx="728.0" cy="491.0" r="5" fill="#2F5597"/>
+<circle cx="904.0" cy="501.0" r="5" fill="#2F5597"/>
+<circle cx="1080.0" cy="509.6" r="5" fill="#2F5597"/>
+<polyline points="200.0,250.0 376.0,368.7 552.0,451.0 728.0,485.7 904.0,497.7 1080.0,507.6" fill="none" stroke="#548235" stroke-width="3.5" stroke-dasharray="9,7" stroke-linejoin="round"/>
+<circle cx="200.0" cy="250.0" r="5" fill="#548235"/>
+<circle cx="376.0" cy="368.7" r="5" fill="#548235"/>
+<circle cx="552.0" cy="451.0" r="5" fill="#548235"/>
+<circle cx="728.0" cy="485.7" r="5" fill="#548235"/>
+<circle cx="904.0" cy="497.7" r="5" fill="#548235"/>
+<circle cx="1080.0" cy="507.6" r="5" fill="#548235"/>
+<polyline points="200.0,213.4 376.0,363.5 552.0,442.4 728.0,476.4 904.0,492.8 1080.0,503.9" fill="none" stroke="#548235" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="200.0" cy="213.4" r="5" fill="#548235"/>
+<circle cx="376.0" cy="363.5" r="5" fill="#548235"/>
+<circle cx="552.0" cy="442.4" r="5" fill="#548235"/>
+<circle cx="728.0" cy="476.4" r="5" fill="#548235"/>
+<circle cx="904.0" cy="492.8" r="5" fill="#548235"/>
+<circle cx="1080.0" cy="503.9" r="5" fill="#548235"/>
+<polyline points="200.0,243.0 376.0,311.1 552.0,292.5 728.0,275.9 904.0,273.3 1080.0,268.6" fill="none" stroke="#C55A11" stroke-width="2.5" stroke-dasharray="2,6" stroke-linejoin="round"/>
+<circle cx="200.0" cy="243.0" r="4" fill="white" stroke="#C55A11" stroke-width="2"/>
+<circle cx="376.0" cy="311.1" r="4" fill="white" stroke="#C55A11" stroke-width="2"/>
+<circle cx="552.0" cy="292.5" r="4" fill="white" stroke="#C55A11" stroke-width="2"/>
+<circle cx="728.0" cy="275.9" r="4" fill="white" stroke="#C55A11" stroke-width="2"/>
+<circle cx="904.0" cy="273.3" r="4" fill="white" stroke="#C55A11" stroke-width="2"/>
+<circle cx="1080.0" cy="268.6" r="4" fill="white" stroke="#C55A11" stroke-width="2"/>
+<polyline points="200.0,243.0 376.0,288.5 552.0,274.6 728.0,256.7 904.0,236.6 1080.0,240.9" fill="none" stroke="#2F5597" stroke-width="2.5" stroke-dasharray="2,6" stroke-linejoin="round"/>
+<circle cx="200.0" cy="243.0" r="4" fill="white" stroke="#2F5597" stroke-width="2"/>
+<circle cx="376.0" cy="288.5" r="4" fill="white" stroke="#2F5597" stroke-width="2"/>
+<circle cx="552.0" cy="274.6" r="4" fill="white" stroke="#2F5597" stroke-width="2"/>
+<circle cx="728.0" cy="256.7" r="4" fill="white" stroke="#2F5597" stroke-width="2"/>
+<circle cx="904.0" cy="236.6" r="4" fill="white" stroke="#2F5597" stroke-width="2"/>
+<circle cx="1080.0" cy="240.9" r="4" fill="white" stroke="#2F5597" stroke-width="2"/>
+<polyline points="200.0,239.9 376.0,264.8 552.0,242.6 728.0,206.4 904.0,220.1 1080.0,201.2" fill="none" stroke="#548235" stroke-width="2.5" stroke-dasharray="2,6" stroke-linejoin="round"/>
+<circle cx="200.0" cy="239.9" r="4" fill="white" stroke="#548235" stroke-width="2"/>
+<circle cx="376.0" cy="264.8" r="4" fill="white" stroke="#548235" stroke-width="2"/>
+<circle cx="552.0" cy="242.6" r="4" fill="white" stroke="#548235" stroke-width="2"/>
+<circle cx="728.0" cy="206.4" r="4" fill="white" stroke="#548235" stroke-width="2"/>
+<circle cx="904.0" cy="220.1" r="4" fill="white" stroke="#548235" stroke-width="2"/>
+<circle cx="1080.0" cy="201.2" r="4" fill="white" stroke="#548235" stroke-width="2"/>
+</svg>

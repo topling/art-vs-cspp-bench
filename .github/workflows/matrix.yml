@@ -1,0 +1,89 @@
+name: matrix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wikipedia-matrix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            clang make cmake python3 gzip pkg-config \
+            libgflags-dev libaio-dev liburing-dev libcurl4-gnutls-dev \
+            libssl-dev libnuma-dev libfuse3-dev \
+            zlib1g-dev libbz2-dev liblz4-dev libsnappy-dev libzstd-dev \
+            libjemalloc-dev
+
+      - name: Check out ToplingDB
+        uses: actions/checkout@v5
+        with:
+          repository: topling/toplingdb
+          ref: memtable_as_log_index
+          path: toplingdb
+          submodules: recursive
+
+      - name: Check out topling-zip
+        uses: actions/checkout@v5
+        with:
+          repository: topling/topling-zip
+          path: topling-zip
+          submodules: recursive
+
+      - name: Link the terark header tree where the Makefile expects it
+        run: |
+          mkdir -p toplingdb/sideplugin
+          ln -sfn ../../topling-zip toplingdb/sideplugin/topling-zip
+
+
+      - name: Check out X-Engine (ART)
+        run: |
+          git clone --depth 1 --branch polardbx-8.0.18 --filter=blob:none --sparse \
+            https://github.com/polardb/polardbx-engine.git polardbx-engine
+          git -C polardbx-engine sparse-checkout set storage/xengine/core
+          git -C polardbx-engine checkout 2c1b76d27a63657994871476ecaabb250700533f
+
+      - name: Build ToplingDB with CSPP
+        run: |
+          rm -rf toplingdb/sideplugin/topling-rocks
+          mkdir -p toplingdb/sideplugin/cspp-memtable
+          make -C toplingdb -j"$(nproc)" static_lib DEBUG_LEVEL=0 UPDATE_REPO=0 \
+            CXX=g++ WITH_TOPLING_ROCKS=1 TOPLING_ZIP_TABLE_TRIAL_DAYS=90 \
+            TRIAL_urldir=toplingdb/gpl-trial/lto-0-jemalloc-1-dyna_tls-0/Linux-x86_64-bmi2-1/r
+
+      - name: Build the benchmark
+        run: |
+          make -j"$(nproc)" CXX=g++ \
+            XE_CLONE="$PWD/polardbx-engine" \
+            TOPLINGDB_ROOT="$PWD/toplingdb" \
+            ROCKSDB_LIB="$PWD/toplingdb/librocksdb.a"
+
+      - name: Prepare key files
+        run: ./prepare_data.sh
+
+      - name: Primary matrix
+        run: REPS=3 ./run_bench.sh
+
+      - name: WriteBatch matrix
+        run: REPS=3 ./run_batch.sh
+
+      - name: Fill-only RSS matrix
+        run: REPS=3 ./run_rss.sh
+
+      - name: Summarize
+        run: python3 summarize.py results | tee results/summary.md
+
+      - name: Upload summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: summary
+          path: results/summary.md

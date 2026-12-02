@@ -1,0 +1,18 @@
+# Reassembled / generated key files
+data/wiki_titles_uniq.txt
+data/wiki_*_rand.txt
+data/wiki_*_seq.txt
+
+# Build outputs
+*.o
+art_bench
+cspp_bench
+art_vs_cspp_bench
+xe_obj/
+build/
+__pycache__/
+*.pyc
+
+# Benchmark outputs
+results/
+results_*/

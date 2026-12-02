@@ -1,0 +1,102 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            clang make cmake python3 gzip pkg-config \
+            libgflags-dev libaio-dev liburing-dev libcurl4-gnutls-dev \
+            libssl-dev libnuma-dev libfuse3-dev \
+            zlib1g-dev libbz2-dev liblz4-dev libsnappy-dev libzstd-dev \
+            libjemalloc-dev
+
+      - name: Static checks
+        run: |
+          python3 -m py_compile gen_keys.py summarize.py
+          bash -n run_bench.sh run_batch.sh run_rss.sh prepare_data.sh
+
+      - name: Verify the compressed key corpus
+        run: |
+          cat data/wiki_titles_uniq.txt.gz.part-* | sha256sum \
+            | grep -q 4f66dd62880741a6c588d387da9270f80b94526cda3719c6e16112c64a490ee8
+          cat data/wiki_titles_uniq.txt.gz.part-* | gzip -t
+
+      - name: Check out ToplingDB
+        uses: actions/checkout@v5
+        with:
+          repository: topling/toplingdb
+          ref: memtable_as_log_index
+          path: toplingdb
+          submodules: recursive
+
+      - name: Check out topling-zip
+        uses: actions/checkout@v5
+        with:
+          repository: topling/topling-zip
+          path: topling-zip
+          submodules: recursive
+
+      - name: Link the terark header tree where the Makefile expects it
+        run: |
+          mkdir -p toplingdb/sideplugin
+          ln -sfn ../../topling-zip toplingdb/sideplugin/topling-zip
+
+      - name: Check out X-Engine (ART)
+        run: |
+          git clone --depth 1 --branch polardbx-8.0.18 --filter=blob:none --sparse \
+            https://github.com/polardb/polardbx-engine.git polardbx-engine
+          git -C polardbx-engine sparse-checkout set storage/xengine/core
+          git -C polardbx-engine checkout 2c1b76d27a63657994871476ecaabb250700533f
+
+      # Build the full library (CSPP included) from the public trial objects.
+      # topling-rocks must be absent; the empty cspp-memtable directory
+      # suppresses its public clone so the prebuilt cspp object is used.
+
+      - name: Build ToplingDB with CSPP
+        run: |
+          rm -rf toplingdb/sideplugin/topling-rocks
+          mkdir -p toplingdb/sideplugin/cspp-memtable
+          make -C toplingdb -j"$(nproc)" static_lib DEBUG_LEVEL=0 UPDATE_REPO=0 \
+            CXX=g++ WITH_TOPLING_ROCKS=1 TOPLING_ZIP_TABLE_TRIAL_DAYS=90 \
+            TRIAL_urldir=toplingdb/gpl-trial/lto-0-jemalloc-1-dyna_tls-0/Linux-x86_64-bmi2-1/r
+
+      - name: Build the benchmark
+        run: |
+          make -j"$(nproc)" CXX=g++ \
+            XE_CLONE="$PWD/polardbx-engine" \
+            TOPLINGDB_ROOT="$PWD/toplingdb" \
+            ROCKSDB_LIB="$PWD/toplingdb/librocksdb.a"
+
+      - name: Smoke test both backends
+        run: |
+          python3 - <<'EOF' > /tmp/keys.txt
+          import random
+          random.seed(1)
+          for i in range(200000):
+              print("key_%d_%d" % (i, random.randrange(1 << 30)))
+          EOF
+          for backend in art cspp; do
+            timeout 300 "./${backend}_bench" \
+              --key_file=/tmp/keys.txt --num=200000 --value_size=8 \
+              --threads=4 --batch_size=100 --read_seconds=1 \
+              --bench=fillrandom,readrandom,readseq,readreverse,update,readwrite \
+              | tee "/tmp/$backend.log"
+            awk '/read hits:/ { if ($3 != $5 || $3 == 0) exit 1 }' "/tmp/$backend.log"
+            ! grep -q "scan count mismatch" "/tmp/$backend.log"
+          done
