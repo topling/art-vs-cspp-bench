@@ -1,0 +1,31 @@
+Third-party and data attribution
+================================
+
+X-Engine ART
+------------
+The ART benchmark compiles X-Engine sources from a polardbx-engine clone
+(https://github.com/polardb/polardbx-engine, branch polardbx-8.0.18) at build
+time; this repository does not contain X-Engine sources.  The clone receives
+one 1-line compile fix, patches/xengine-compile.patch.
+
+  Copyright (c) 2020, Alibaba Group Holding Limited
+  Licensed under the Apache License, Version 2.0.
+
+ToplingDB / CSPP
+----------------
+The CSPP backend links against ToplingDB (sideplugin/cspp-memtable and
+topling-zip).  ToplingDB is distributed under the Apache License 2.0 and
+GPL v2; the cspp-memtable component is not open source.  The downloaded
+object is a private implementation that complies with the GPL and is made
+available for trial use.  See
+https://github.com/topling/toplingdb for the open-source parts.
+
+Wikipedia title data
+--------------------
+data/wiki_titles_uniq.txt.gz.part-* is a deduplicated, sorted list of
+Wikipedia article titles derived from a Wikipedia dump.  Wikipedia content is
+available under CC BY-SA; the titles are used here purely as a key corpus.
+
+Benchmark code
+--------------
+Copyright (c) 2026 Topling Inc., Apache License 2.0.

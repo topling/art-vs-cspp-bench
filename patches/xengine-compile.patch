@@ -1,0 +1,10 @@
+--- a/storage/xengine/core/memory/stl_adapt_allocator.h
++++ b/storage/xengine/core/memory/stl_adapt_allocator.h
+@@ -141,5 +141,5 @@
+ }
+ 
+ typedef std::basic_string<char, std::char_traits<char>,
+-    const stl_adapt_allocator<char>> xstring;
++    stl_adapt_allocator<char>> xstring;
+ 
+ } // namespace memory
